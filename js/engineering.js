@@ -1,0 +1,8 @@
+(() => {
+ const a=document.getElementById('gearA'),b=document.getElementById('gearB'),speed=document.getElementById('speed'),label=document.getElementById('speedLabel'),spin=document.getElementById('spinBtn');let active=false,angle=0,raf;
+ function tick(){if(!active)return;angle+=Number(speed.value)*.35;a.style.transform='rotate('+angle+'deg)';b.style.transform='rotate('+(-angle*1.45)+'deg)';raf=requestAnimationFrame(tick)}
+ speed.addEventListener('input',()=>label.textContent='Nivel '+speed.value);
+ spin.addEventListener('click',()=>{active=!active;spin.textContent=active?'Detener movimiento':'Iniciar movimiento';document.getElementById('gearFact').textContent=active?'¡Observa! Los engranes en contacto giran en sentidos contrarios.':'Movimiento detenido. Cambia la velocidad y vuelve a iniciar.';if(active)tick();else cancelAnimationFrame(raf)});
+ document.querySelectorAll('#gearQuiz button').forEach(btn=>btn.addEventListener('click',()=>{document.getElementById('gearFeedback').textContent=btn.dataset.choice==='opposite'?'¡Bien pensado! Dos engranes en contacto giran en sentidos contrarios.':'Observa el modelo otra vez: sus dientes empujan al engrane vecino.'}));
+ const range=document.getElementById('fulcrumRange'),beam=document.getElementById('beam'),fact=document.getElementById('leverFact');range.addEventListener('input',()=>{const n=Number(range.value);document.querySelector('.fulcrum').style.left=n+'%';beam.style.transform='rotate('+(50-n)*.18+'deg)';fact.textContent=n<45?'El apoyo está más cerca del lado izquierdo. Cambiar el apoyo cambia los brazos de la palanca.':n>55?'El apoyo está más cerca del lado derecho. Observa cómo cambia el equilibrio.':'El apoyo está cerca del centro.'});
+})();
