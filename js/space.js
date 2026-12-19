@@ -1,0 +1,10 @@
+(() => {
+ const canvas=document.getElementById('starfield'),ctx=canvas.getContext('2d');let stars=[],running=true,raf;
+ function resize(){canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);stars=Array.from({length:Math.min(180,Math.floor(innerWidth/5))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.5+.3,a:Math.random(),v:Math.random()*.018+.004}));}
+ function draw(){if(!running)return;ctx.clearRect(0,0,innerWidth,innerHeight);stars.forEach(s=>{s.a+=s.v;if(s.a>1||s.a<0)s.v*=-1;ctx.globalAlpha=Math.max(.15,Math.min(1,s.a));ctx.fillStyle='#d9edff';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill()});ctx.globalAlpha=1;raf=requestAnimationFrame(draw)}
+ addEventListener('resize',resize);resize();draw();
+ document.getElementById('starsBtn').addEventListener('click',e=>{running=!running;e.target.textContent=running?'Pausar estrellas':'Reanudar estrellas';if(running)draw();else cancelAnimationFrame(raf)});
+ const facts={earth:'La Tierra es el planeta donde vivimos. Tiene agua líquida en su superficie y una atmósfera.',mars:'Marte es conocido como el planeta rojo. Tiene volcanes y antiguos cauces que muestran que hubo agua líquida.',jupiter:'Júpiter es el planeta más grande del sistema solar. Es un gigante gaseoso.'};
+ document.querySelectorAll('[data-orbit]').forEach(b=>b.addEventListener('click',()=>document.getElementById('planetFact').textContent=facts[b.dataset.orbit]));
+ document.querySelectorAll('#spaceQuiz button').forEach(b=>b.addEventListener('click',()=>{const ok=b.dataset.answer==='sun';document.getElementById('quizFeedback').textContent=ok?'¡Correcto! El Sol es una estrella y está en el centro del sistema solar.':'Inténtalo otra vez. Busca qué objeto es una estrella.';if(ok){try{localStorage.setItem('davidlab:space-quiz','yes')}catch(e){}}}));
+})();
