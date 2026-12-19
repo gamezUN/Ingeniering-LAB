@@ -60,6 +60,8 @@ body.stage {
         var(--crema);
 }
 
+[hidden] { display: none !important; }
+
 a { color: inherit; }
 
 h1, h2, h3 {
@@ -154,6 +156,8 @@ p { margin: 0 0 1em; }
 .btn--outline { background: transparent; color: var(--tinta); border-color: var(--tinta); }
 .btn--outline:hover { background: var(--tinta); color: var(--blanco); filter: none; }
 .btn-row { display: flex; flex-wrap: wrap; gap: .7rem; margin: 1rem 0; }
+
+.muted { color: var(--suave); font-size: .9rem; }
 
 .link-arrow { font-weight: 700; font-size: .92rem; color: var(--accent-strong); white-space: nowrap; }
 .link-arrow::after { content: " →"; }

@@ -2,6 +2,7 @@
    - Dibuja el motivo ilustrado de cada mundo ([data-art]).
    - En el portal, marca las misiones que ya tienen notas guardadas ([data-log]).
    - Hace aparecer los elementos .reveal al hacer scroll.
+   - Registra el service worker (sw.js) y maneja el botón "Instalar app".
    Todo es decorativo o de apoyo: sin este archivo las páginas siguen funcionando. */
 (function () {
     "use strict";
@@ -77,4 +78,48 @@
     drawArt();
     markLogs();
     reveal();
+
+    // ---------- App instalable ----------
+    var deferredInstall = null;
+    var installButtons = function () { return document.querySelectorAll("[data-install]"); };
+
+    function setInstallVisible(on) {
+        var b = installButtons();
+        for (var i = 0; i < b.length; i++) b[i].hidden = !on;
+    }
+
+    function setupInstall() {
+        window.addEventListener("beforeinstallprompt", function (e) {
+            e.preventDefault();
+            deferredInstall = e;
+            setInstallVisible(true);
+        });
+        window.addEventListener("appinstalled", function () {
+            deferredInstall = null;
+            setInstallVisible(false);
+        });
+        var b = installButtons();
+        for (var i = 0; i < b.length; i++) {
+            b[i].addEventListener("click", function () {
+                if (!deferredInstall) return;
+                deferredInstall.prompt();
+                deferredInstall.userChoice.then(function () { deferredInstall = null; setInstallVisible(false); });
+            });
+        }
+        // iPhone y iPad no avisan: se instala desde "Compartir > Añadir a pantalla de inicio".
+        var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+        var standalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+        var hint = document.querySelector("[data-ios-hint]");
+        if (hint && ios && !standalone) hint.hidden = false;
+    }
+
+    function registerWorker() {
+        if (!("serviceWorker" in navigator) || location.protocol.indexOf("http") !== 0) return;
+        window.addEventListener("load", function () {
+            navigator.serviceWorker.register("sw.js").catch(function () { /* la app funciona igual sin conexión guardada */ });
+        });
+    }
+
+    setupInstall();
+    registerWorker();
 })();

@@ -19,6 +19,14 @@ Cada misión es un HTML independiente con estética propia, actividad, bitácora
 ## Ejecutar
 Abre `index.html` o publica con GitHub Pages: Settings → Pages → Deploy from a branch → main → /(root).
 
+## Instalar como app
+DAVID LAB es una app web instalable (PWA): `manifest.webmanifest`, `sw.js` e iconos en `assets/icons/`.
+- Android y computadora (Chrome o Edge): botón **Instalar app** en el portal, o el icono de instalar en la barra de direcciones.
+- iPhone y iPad (Safari): Compartir → **Añadir a pantalla de inicio**.
+- Funciona sin conexión después de la primera visita. Las bitácoras siguen en `localStorage`, en ese dispositivo.
+- Requiere HTTPS (GitHub Pages lo cumple) y no funciona abriendo los archivos con `file://`. Para probar en local: `python3 -m http.server` y abrir `http://localhost:8000`.
+- Si agregas o quitas páginas, actualiza la lista `BASE` de `sw.js` y sube `VERSION`. Las tipografías vienen de Google Fonts: sin conexión se usan tipografías del sistema.
+
 ## Evidencia pedagógica
 Las páginas combinan preguntas, predicciones, modelos, investigación, análisis de resultados, explicaciones propias, recuperación activa y repasos espaciados. No se afirma que una sola técnica sea la mejor para todos los niños y objetivos; se explican los alcances y límites de la evidencia.
 - National Research Council (2012), *A Framework for K-12 Science Education*: https://doi.org/10.17226/13165

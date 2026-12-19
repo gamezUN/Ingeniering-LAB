@@ -1,0 +1,21 @@
+{
+    "name": "DAVID LAB · Academia de ciencia e ingeniería",
+    "short_name": "DAVID LAB",
+    "description": "Diez misiones de ciencia e ingeniería para observar, preguntar, probar y explicar.",
+    "lang": "es-MX",
+    "start_url": "./index.html",
+    "scope": "./",
+    "display": "standalone",
+    "orientation": "any",
+    "background_color": "#faf6ee",
+    "theme_color": "#1f3236",
+    "categories": ["education", "kids"],
+    "icons": [
+        { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+        { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+        { "src": "assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    ],
+    "shortcuts": [
+        { "name": "Mapa de misiones", "url": "./index.html#misiones", "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }] }
+    ]
+}
