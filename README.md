@@ -1,29 +1,35 @@
 # DAVID LAB
 
-Plataforma educativa para un niño de 7 años. Tres experiencias independientes:
-- `espacio.html`: astronomía y exploración espacial.
-- `ingenieria.html`: mecanismos, fuerzas y diseño.
-- `laboratorio.html`: luz, magnetismo y circuitos de baja tensión.
+Plataforma educativa de diez misiones independientes para introducir ciencia e ingeniería mediante preguntas, modelos, observación, registro y diseño.
+
+## Las diez etapas
+1. `01-observacion.html` — observar, preguntar y medir.
+2. `02-fuerzas-palancas.html` — fuerzas y palancas.
+3. `03-engranajes.html` — transmisión con engranajes.
+4. `04-movimiento-friccion.html` — movimiento y fricción.
+5. `05-hidraulica.html` — presión y sistemas hidráulicos.
+6. `06-electricidad.html` — circuitos de bajo voltaje.
+7. `07-magnetismo.html` — fuerzas magnéticas.
+8. `08-luz-sombras.html` — luz, sombras y vibraciones.
+9. `09-sistema-solar.html` — Tierra, Luna y Sol.
+10. `10-invento-final.html` — diseño, prueba e iteración.
+
+Cada misión es un HTML independiente con estética propia, actividad, bitácora local y apartado de evidencia al pie. `index.html` es el mapa.
 
 ## Ejecutar
-Abre `index.html` o publica el repositorio con GitHub Pages (Settings → Pages → Deploy from a branch → main → /(root)).
+Abre `index.html` o publica con GitHub Pages: Settings → Pages → Deploy from a branch → main → /(root).
 
-## Enfoque pedagógico
-- Preguntas breves de recuperación con retroalimentación.
-- Revisión de ideas en sesiones separadas.
-- Predicción, observación y explicación con espacios de escritura.
-- Modelos interactivos que complementan, no sustituyen, experimentos reales.
-- Actividades adaptadas de recursos educativos de NASA, PhET y Exploratorium.
+## Evidencia pedagógica
+Las páginas combinan preguntas, predicciones, modelos, investigación, análisis de resultados, explicaciones propias, recuperación activa y repasos espaciados. No se afirma que una sola técnica sea la mejor para todos los niños y objetivos; se explican los alcances y límites de la evidencia.
+- National Research Council (2012), *A Framework for K-12 Science Education*: https://doi.org/10.17226/13165
+- National Academies (2018), *How People Learn II*, capítulo 5: https://www.nationalacademies.org/read/24783/chapter/7
+- Donoghue & Hattie (2021), *A Meta-Analysis of Ten Learning Techniques* (242 estudios; 169,179 participantes; limitaciones según tipo de resultado): https://doi.org/10.3389/feduc.2021.581216
 
-El progreso y las respuestas se guardan localmente en el navegador mediante localStorage. No se envían datos a un servidor.
-
-## Seguridad
-Todas las actividades físicas requieren supervisión adulta. No conectar a corriente doméstica. Los circuitos se limitan a portapilas de baja tensión y componentes apropiados, montados o revisados por un adulto.
-
-## Fuentes de referencia
+## Fuentes de ciencia para actividades
 - NASA Space Place: https://spaceplace.nasa.gov/
 - PhET Interactive Simulations: https://phet.colorado.edu/
 - Exploratorium Science Snacks: https://www.exploratorium.edu/snacks
-- Carpenter, Pan & Butler (2022), *The science of effective learning with spacing and retrieval practice*, Nature Reviews Psychology: https://doi.org/10.1038/s44159-022-00089-1
-- Ma et al. (2019), *Retrieval Practice Promotes Pictorial Learning in Children Aged Six to Seven Years*: https://doi.org/10.1177/0033294119856553
-- National Academies (2012), *A Framework for K-12 Science Education*: https://doi.org/10.17226/13165
+- National Academies, diseño de ingeniería: https://www.nationalacademies.org/read/13165/chapter/12
+
+## Seguridad y privacidad
+Todas las actividades físicas requieren supervisión adulta. No conectar nada a corriente doméstica; el circuito eléctrico se limita a un kit educativo de pilas de bajo voltaje. La bitácora usa `localStorage`: las notas se guardan en ese navegador y dispositivo, no se envían a un servidor.
